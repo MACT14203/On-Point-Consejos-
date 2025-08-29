@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#6b4fd1"/>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>On Point Consejos</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="https://i.imgur.com/dvafnjE.png" alt="Logo"/>
+    <button id="installBtn" class="install-btn" aria-label="Instalar app" hidden>Instalar app</button>
+  </header>
+
+  <main class="scene">
+    <div class="character-wrap" id="charWrap" aria-live="polite">
+      <img id="character" class="character" alt="Personaje"/>
+      <div id="bubble" class="bubble" aria-hidden="true"></div>
+    </div>
+    <div id="name" class="name"></div>
+  </main>
+
+  <button id="btn" class="cta" aria-label="Generar frase">Generar frase</button>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
